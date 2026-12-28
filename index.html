@@ -1,0 +1,903 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shashwat Gode | Personal Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #edf4fc;
+            color: #243047;
+            line-height: 1.7;
+            padding: 30px 15px;
+        }
+
+        .container {
+                      margin: auto;
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 35px rgba(31,65,114,.10);
+        }
+
+        /* Navigation */
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 5px 22px;
+            border-bottom: 1px solid #e3ebf5;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 700;
+            color: #2457a7;
+            letter-spacing: -.5px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 23px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #34445c;
+            font-size: 14px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: #3478d4;
+        }
+
+        /* Hero Section */
+
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 35px;
+            padding: 65px 40px;
+            margin-top: 28px;
+            background: linear-gradient(120deg,#e0edff,#f5f9ff);
+            border-radius: 14px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h3 {
+            color: #3478d4;
+            font-size: 14px;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .hero-text h1 {
+            font-size: 42px;
+            line-height: 1.25;
+            color: #1d3557;
+            margin-bottom: 18px;
+        }
+
+        .hero-text p {
+            font-size: 16px;
+            color: #596b82;
+            max-width: 570px;
+        }
+
+        .hero-image {
+            width: 205px;
+            height: 205px;
+            border-radius: 50%;
+            border: 6px solid white;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,.12);
+            flex-shrink: 0;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 25px;
+            margin-right: 10px;
+            padding: 12px 25px;
+            background: #3478d4;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .button:hover {
+            background: #2457a7;
+            transform: translateY(-3px);
+        }
+
+        .button-outline {
+            background: transparent;
+            color: #2457a7;
+            border: 1px solid #3478d4;
+        }
+
+        .button-outline:hover {
+            background: #3478d4;
+            color: white;
+        }
+
+        /* Common Sections */
+
+        section {
+            margin-top: 55px;
+            scroll-margin-top: 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 29px;
+            color: #2457a7;
+            margin-bottom: 28px;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 50px;
+            height: 4px;
+            background: #3478d4;
+            margin: 10px auto 0;
+            border-radius: 5px;
+        }
+
+        /* About */
+
+        .about {
+            background: #f6f9fe;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #e6eef8;
+        }
+
+        .about p {
+            max-width: 850px;
+            margin: auto;
+            font-size: 16px;
+            line-height: 2;
+            color: #596b82;
+            text-align: justify;
+        }
+
+        /* Education */
+
+    
+        .education-card {
+            background: #f8faff;
+            border-left: 4px solid #3478d4;
+            padding: 24px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            transition: .3s;
+        }
+
+        .education-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(31,65,114,.08);
+        }
+
+        .education-card h3 {
+            color: #2457a7;
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .education-card p {
+            color: #596b82;
+            font-size: 15px;
+        }
+
+        /* Skills */
+
+        .skills {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .skill {
+            background: #f0f6ff;
+            color: #2457a7;
+            padding: 13px 23px;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: 600;
+            border: 1px solid #d6e5f8;
+            transition: .3s;
+        }
+
+        .skill:hover {
+            background: #3478d4;
+            color: white;
+            transform: translateY(-4px);
+        }
+
+        /* Projects */
+
+        .project-container {
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 22px;
+        }
+
+        .project-card {
+            background: #f8faff;
+            padding: 28px;
+            border-radius: 10px;
+            border: 1px solid #e1eaf6;
+            transition: .3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 22px rgba(31,65,114,.10);
+        }
+
+        .project-card h3 {
+            color: #2457a7;
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            color: #596b82;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .project-tag {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 6px 13px;
+            background: #e0edff;
+            color: #2457a7;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* Personal Profile */
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 22px;
+        }
+
+        .info-card {
+            background: #f8faff;
+            padding: 26px;
+            border: 1px solid #e1eaf6;
+            border-radius: 10px;
+        }
+
+        .info-card h3 {
+            color: #2457a7;
+            font-size: 19px;
+            margin-bottom: 14px;
+        }
+
+        .info-card ul {
+            padding-left: 22px;
+            color: #596b82;
+            line-height: 2.2;
+            font-size: 15px;
+        }
+
+        /* Career Objectives */
+
+        .goals {
+            background: linear-gradient(120deg,#e0edff,#f5f9ff);
+            padding: 35px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        .goals p {
+            color: #596b82;
+            font-size: 16px;
+            line-height: 2;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        /* Contact */
+
+        .contact {
+            text-align: center;
+            padding: 30px;
+            background: #f6f9fe;
+            border-radius: 10px;
+            border: 1px solid #e6eef8;
+        }
+
+        .contact > p {
+            color: #596b82;
+            font-size: 15px;
+        }
+
+        .contact-boxes {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-top: 25px;
+        }
+
+        .contact-box {
+            background: white;
+            border: 1px solid #e0e9f5;
+            border-radius: 9px;
+            padding: 22px;
+            min-width: 210px;
+            transition: .3s;
+        }
+
+        .contact-box:hover {
+            border-color: #3478d4;
+            transform: translateY(-4px);
+        }
+
+        .contact-box h3 {
+            color: #3478d4;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .contact-box p {
+            color: #596b82;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-box a {
+            color: #596b82;
+            text-decoration: none;
+        }
+
+        .contact-box a:hover {
+            color: #3478d4;
+        }
+
+        /* Footer */
+
+        footer {
+            text-align: center;
+            padding: 25px 5px 5px;
+            margin-top: 40px;
+            border-top: 1px solid #e3ebf5;
+            color: #718096;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        footer strong {
+            color: #2457a7;
+        }
+
+        /* Back to Top */
+
+        .top-button {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            background: #3478d4;
+            color: white;
+            text-decoration: none;
+            padding: 11px 16px;
+            border-radius: 50%;
+            font-size: 21px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.15);
+            transition: .3s;
+        }
+
+        .top-button:hover {
+            background: #2457a7;
+            transform: translateY(-4px);
+        }
+
+        /* Tablet */
+
+        @media (max-width: 768px) {
+
+            .hero {
+                padding: 40px 25px;
+            }
+
+            .hero-text h1 {
+                font-size: 32px;
+            }
+
+            .hero-image {
+                width: 165px;
+                height: 165px;
+            }
+
+            nav ul {
+                gap: 14px;
+            }
+        }
+
+        /* Mobile */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                padding: 17px;
+            }
+
+            nav {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 35px 18px;
+            }
+
+            .hero-text h1 {
+                font-size: 28px;
+            }
+
+            .hero-image {
+                width: 150px;
+                height: 150px;
+            }
+
+            .section-title {
+                font-size: 25px;
+            }
+
+            .about {
+                padding: 20px;
+            }
+
+            .about p {
+                text-align: left;
+            }
+
+            .project-container,
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-box {
+                width: 100%;
+            }
+
+            .button {
+                margin-right: 4px;
+                padding: 11px 17px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container" id="home">
+
+    <!-- Navigation -->
+
+    <nav>
+
+        <h1 class="logo">Shashwat Gode.</h1>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+    </nav>
+
+    <!-- Hero Section -->
+
+    <section class="hero">
+
+        <div class="hero-text">
+
+            <h3>WELCOME TO MY PORTFOLIO</h3>
+
+            <h1>Hello, I'm Shashwat Gode</h1>
+
+            <p>
+                I am a student with a strong interest in
+                technology, computers and web development.
+                I enjoy exploring new concepts, developing
+                my technical knowledge and creating
+                meaningful digital experiences.
+                I believe in continuous learning and
+                personal growth.
+            </p>
+
+            <a href="#about" class="button">About Me</a>
+
+            <a href="#contact" class="button button-outline">
+                Contact Me
+            </a>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img src="./profilephoto.png"
+                 alt="Shashwat Gode Profile Photo">
+
+        </div>
+
+    </section>
+
+    <!-- About Section -->
+
+    <section id="about">
+
+        <h2 class="section-title">About Me</h2>
+
+        <div class="about">
+
+            <p>
+                Hello! My name is Shashwat Gode.
+                I am passionate about technology, computers
+                and the constantly evolving digital world.
+                I have a keen interest in web development
+                and enjoy learning different programming
+                concepts and technical skills.
+
+                <br><br>
+
+                I believe that learning is a continuous
+                process. I enjoy exploring new ideas,
+                understanding how technologies work
+                and improving my problem-solving abilities.
+                I always try to approach new challenges
+                with curiosity and a positive attitude.
+
+                <br><br>
+
+                Apart from academics and technology,
+                I enjoy discovering new places and
+                gaining new experiences. My goal is to
+                develop my knowledge, strengthen my
+                technical abilities and build a successful
+                career in the technology industry.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Education Section -->
+
+    <section id="education">
+
+        <h2 class="section-title">Education</h2>
+
+        <div class="education-card">
+
+            <h3>College Education</h3>
+
+            <p>
+                Currently pursuing undergraduate studies
+                and developing knowledge in computer
+                science, programming and information
+                technology.
+            </p>
+
+        </div>
+
+        <div class="education-card">
+
+            <h3>Higher Secondary Education</h3>
+
+            <p>
+                Completed higher secondary education,
+                developing an academic foundation and
+                an interest in science, technology
+                and logical thinking.
+            </p>
+
+        </div>
+
+        <div class="education-card">
+
+            <h3>Secondary Education</h3>
+
+            <p>
+                Completed secondary education and
+                developed fundamental knowledge in
+                mathematics, science and other
+                academic subjects.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Technical Skills -->
+
+    <section id="skills">
+
+        <h2 class="section-title">Technical Skills</h2>
+
+        <div class="skills">
+
+            <div class="skill">HTML</div>
+            <div class="skill">CSS</div>
+            <div class="skill">C Programming</div>
+            <div class="skill">Python</div>
+            <div class="skill">Computer Basics</div>
+            <div class="skill">Problem Solving</div>
+
+        </div>
+
+    </section>
+
+    <!-- Interests -->
+
+    <section id="interests">
+
+        <h2 class="section-title">Areas of Interest</h2>
+
+        <div class="skills">
+
+            <div class="skill">Technology</div>
+            <div class="skill">Computers</div>
+            <div class="skill">Web Development</div>
+            <div class="skill">Learning New Things</div>
+            <div class="skill">Exploring Places</div>
+
+        </div>
+
+    </section>
+
+    <!-- Projects -->
+
+    <section id="projects">
+
+        <h2 class="section-title">My Projects</h2>
+
+        <div class="project-container">
+
+            <div class="project-card">
+
+                <h3>Personal Portfolio Website</h3>
+
+                <p>
+                    Designed and developed a personal
+                    portfolio website to showcase my
+                    background, education, technical
+                    skills and interests. The website
+                    features a clean interface,
+                    structured sections and a
+                    responsive layout.
+                </p>
+
+                <span class="project-tag">HTML & CSS</span>
+
+            </div>
+
+            <div class="project-card">
+
+                <h3>Future Development Projects</h3>
+
+                <p>
+                    Interested in developing more
+                    projects related to programming,
+                    web development and modern
+                    technologies. These projects will
+                    help me strengthen my practical
+                    knowledge and technical abilities.
+                </p>
+
+                <span class="project-tag">
+                    Learning & Development
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Personal Profile -->
+
+    <section id="personal">
+
+        <h2 class="section-title">Personal Profile</h2>
+
+        <div class="info-grid">
+
+            <div class="info-card">
+
+                <h3>Key Strengths</h3>
+
+                <ul>
+                    <li>Quick Learning</li>
+                    <li>Positive Attitude</li>
+                    <li>Problem Solving</li>
+                    <li>Time Management</li>
+                    <li>Willingness to Learn</li>
+                    <li>Adaptability</li>
+                </ul>
+
+            </div>
+
+            <div class="info-card">
+
+                <h3>Hobbies & Interests</h3>
+
+                <ul>
+                    <li>Exploring Technology</li>
+                    <li>Learning New Skills</li>
+                    <li>Exploring New Places</li>
+                    <li>Discovering New Things</li>
+                    <li>Using Computers</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Career Objectives -->
+
+    <section id="goals">
+
+        <h2 class="section-title">Career Objectives</h2>
+
+        <div class="goals">
+
+            <p>
+                My objective is to establish a strong
+                foundation in computer science and
+                technology while continuously improving
+                my technical and professional skills.
+
+                <br><br>
+
+                I aspire to gain practical experience,
+                explore emerging technologies and work
+                on innovative projects. I aim to become
+                a knowledgeable and skilled professional
+                who can contribute positively to the
+                technology industry and solve
+                real-world problems.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Contact Section -->
+
+    <section id="contact" class="contact">
+
+        <h2 class="section-title">Get In Touch</h2>
+
+        <p>
+            Thank you for visiting my portfolio.
+            I would be happy to connect and communicate.
+        </p>
+
+        <div class="contact-boxes">
+
+            <div class="contact-box">
+
+                <h3>Phone</h3>
+
+                <p>9226941913</p>
+
+            </div>
+
+            <div class="contact-box">
+
+                <h3>Email</h3>
+
+                <p>
+                    <a href="mailto:Shashwatgode1@gmail.com">
+                        Shashwatgode1@gmail.com
+                    </a>
+                </p>
+
+            </div>
+
+            <div class="contact-box">
+
+                <h3>Location</h3>
+
+                <p>Nashik, Maharashtra</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            © 2026 <strong>Shashwat Gode</strong>.
+            All Rights Reserved.
+        </p>
+
+        <p>
+            Designed & Developed by Shashwat Gode
+        </p>
+
+        <p>
+            Thank you for visiting my portfolio!
+        </p>
+
+    </footer>
+
+</div>
+
+<!-- Back to Top Button -->
+
+<a href="#home" class="top-button"
+   aria-label="Back to top">↑</a>
+
+</body>
+</html>
